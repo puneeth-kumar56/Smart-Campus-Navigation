@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Campus Navigation</title>
+</head>
+<body>
+    <h2>Campus Navigation</h2>
+
+    <form method="POST">
+        <label for="start">Start Location:</label>
+        <select name="start_location" id="start" required>
+            <option value="">Select</option>
+            {% for loc in locations %}
+            <option value="{{ loc }}" {% if loc == start %}selected{% endif %}>{{ loc }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="end">End Location:</label>
+        <select name="end_location" id="end" required>
+            <option value="">Select</option>
+            {% for loc in locations %}
+            <option value="{{ loc }}" {% if loc == end %}selected{% endif %}>{{ loc }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Find Path</button>
+    </form>
+
+    <div style="width: 100%; height: 600px;">
+        {{ map|safe }}
+    </div>
+</body>
+</html>
